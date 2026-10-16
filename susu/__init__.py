@@ -1,0 +1,1 @@
+"""Rotating savings group application."""
