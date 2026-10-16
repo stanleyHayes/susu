@@ -47,3 +47,17 @@ class SusuService:
         )
         recipient = self._members[(self._current_week - 1) % len(self._members)] if self._members else None
         return Report(self._current_week, self._weekly_amount, balances, recipient, tuple(self._history))
+
+    def close_week(self) -> Payout:
+        if not self._members:
+            raise SusuError("Add at least one member first.")
+        report = self.get_report()
+        debtors = tuple(row for row in report.balances if row.owed > ZERO)
+        if debtors:
+            raise IncompleteWeek(debtors)
+        payout = Payout(self._current_week, report.next_recipient,
+                        self._weekly_amount * len(self._members))
+        self._history.append(payout)
+        self._current_week += 1
+        self._payments[self._current_week] = {}
+        return payout
