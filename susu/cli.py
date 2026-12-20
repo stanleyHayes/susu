@@ -3,8 +3,6 @@ from .models import Report, SusuError
 from .service import SusuService
 
 
-import utils.transport
-import utils.session
 def format_report(report: Report) -> str:
     lines = [f"Week {report.current_week} | Weekly contribution: GHS {report.weekly_amount:.2f}"]
     for row in report.balances:
